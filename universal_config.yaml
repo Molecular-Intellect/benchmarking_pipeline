@@ -1,0 +1,75 @@
+# Universal MI-V1 Antibody Design Pipeline Configuration
+# This configuration is target-agnostic and works with any protein target
+
+# Pipeline Settings
+pipeline:
+  version: "1.0.0"
+  log_level: "INFO"
+  max_retries: 3
+  timeout: 3600
+
+# Target Configuration (populated dynamically from database)
+# These values are placeholders - Box C will populate from target_database.json
+target:
+  name: "DYNAMIC"      # Will be extracted from user input
+  uniprot_id: "AUTO"   # Will be looked up in database
+  pdb_id: "AUTO"       # Will be looked up in database
+  chain: "A"           # Default chain, can be overridden
+
+# Epitope Configuration (populated dynamically)
+# Box C will populate from target database or use empty list
+epitope:
+  source: "database"   # Options: database, iedb, user_defined
+  chain: "A"
+  residues: []         # Will be populated from database
+
+# VHH Generation Parameters
+vhh_generation:
+  num_candidates: 24
+  cdr3_min_length: 12
+  cdr3_max_length: 20
+  numbering_scheme: "imgt"
+  use_iglm: true       # Primary generation method
+
+# Folding Parameters (ESMFold)
+esmfold:
+  api_url: "https://api.esmatlas.com/foldSequence/v1/pdb/"
+  timeout: 120
+  max_sequence_length: 400
+
+# Docking Parameters (HADDOCK3)
+docking:
+  min_epitope_coverage: 0.3
+  epitope_distance_cutoff: 5.0
+  haddock3_timeout: 3600  # 60 minutes to ensure docking always completes successfully
+
+# Scoring Parameters
+scoring:
+  clustering_similarity_threshold: 0.8
+  max_output_candidates: 24
+
+# RCSB PDB Settings
+rcsb:
+  api_base_url: "https://files.rcsb.org/download/"
+
+# OpenAI Settings (for Box B)
+openai:
+  model: "gpt-5-mini-2025-08-07"
+  temperature: 1
+  max_completion_tokens: 4096
+  reasoning_effort: "minimal"
+  verbosity: "low"
+  # API key should be in .env file
+
+# Directory Paths
+paths:
+  antigen_dir: "working/antigen"
+  folds_dir: "working/folds"
+  dock_dir: "working/dock"
+  output_dir: "working/output"
+
+# Data Files (universal, not target-specific)
+data_files:
+  target_database: "data/target_database.json"  # Central target database
+  templates_file: "data/vhh_templates.fasta"    # VHH framework templates
+  # No HER2-specific files!

@@ -1,0 +1,97 @@
+# Scoring Model Configuration
+
+# Feature definitions for composite scoring
+features:
+  # Docking quality metrics
+  docking_energy:
+    weight: 0.25
+    normalize: true
+    direction: "minimize"  # Lower energy is better
+    
+  irmsd:
+    weight: 0.20
+    normalize: true
+    direction: "minimize"  # Lower RMSD is better
+    
+  fnat:
+    weight: 0.20
+    normalize: false
+    direction: "maximize"  # Higher Fnat is better
+    
+  bsa:
+    weight: 0.15
+    normalize: true
+    direction: "maximize"  # Higher BSA is better
+    
+  # Epitope-specific metrics (MI platform advantage)
+  epitope_adherence:
+    weight: 0.30
+    normalize: false
+    direction: "maximize"  # Higher adherence is better
+    
+  # Structure quality metrics
+  plddt_score:
+    weight: 0.10
+    normalize: false
+    direction: "maximize"  # Higher confidence is better
+    
+  # Developability metrics
+  hydrophobicity:
+    weight: 0.05
+    normalize: true
+    direction: "minimize"  # Lower hydrophobicity is better
+    
+  aggregation_propensity:
+    weight: 0.05
+    normalize: true
+    direction: "minimize"  # Lower aggregation is better
+
+# Scoring models
+models:
+  logistic_regression:
+    solver: "liblinear"
+    max_iter: 1000
+    random_state: 42
+    
+  xgboost:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    random_state: 42
+    
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    random_state: 42
+
+# Cross-validation settings
+cross_validation:
+  cv_folds: 5
+  test_size: 0.2
+  random_state: 42
+  stratify: true
+
+# Performance thresholds
+thresholds:
+  # DockQ quality categories
+  dockq_high: 0.80
+  dockq_medium: 0.49
+  dockq_acceptable: 0.23
+  
+  # Hit rate prediction thresholds
+  hit_rate_high: 0.8
+  hit_rate_medium: 0.5
+  hit_rate_low: 0.2
+  
+  # Epitope adherence thresholds
+  epitope_adherence_high: 0.8
+  epitope_adherence_medium: 0.5
+  epitope_adherence_low: 0.2
+
+# Output configuration
+output:
+  save_models: true
+  model_format: "joblib"
+  feature_importance: true
+  cross_validation_scores: true
+  confusion_matrix: true

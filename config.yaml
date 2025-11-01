@@ -1,0 +1,67 @@
+# MI-V1 Prototype Configuration
+
+# API Keys (set these as environment variables or update here)
+openai:
+  api_key: ${OPENAI_API_KEY}  # Set via environment variable
+  model: "gpt-5-mini-2025-08-07"  # Using GPT-5-mini
+  temperature: 1  # GPT-5-mini only supports temperature=1
+  max_completion_tokens: 4096  # GPT-5 uses max_completion_tokens instead of max_tokens
+  verbosity: "low"  # GPT-5 specific: low, medium, high
+  reasoning_effort: "minimal"  # GPT-5 specific: for faster responses
+
+# Target Configuration (HER2)
+target:
+  name: "HER2"
+  uniprot_id: "P04626"
+  pdb_id: "1N8Z"
+  chain: "A"
+  
+# HER2 Domain IV epitope (based on trastuzumab binding site from 1N8Z)
+epitope:
+  chain: "A"
+  # These are the known trastuzumab binding loops from literature
+  residues: [557, 558, 559, 560, 561, 570, 571, 572, 573, 593, 594, 595, 596, 597, 598, 599, 600, 601, 602, 603]
+
+# VHH Generation parameters
+vhh_generation:
+  num_candidates: 50
+  cdr3_min_length: 12
+  cdr3_max_length: 20
+  numbering_scheme: "imgt"  # Options: imgt, kabat, chothia
+  iglm_pool_size: 20  # Number of CDR3 variants IgLM generates per VHH (higher = better quality, more compute)
+  perplexity_threshold: 3.0  # IgLM perplexity filter (lower = higher quality; baseline: 1.53, validated: Cell Systems 2023)
+  
+# ESMFold API Configuration
+esmfold:
+  api_url: "https://api.esmatlas.com/foldSequence/v1/pdb/"
+  max_sequence_length: 400
+  timeout: 120  # seconds
+
+# RCSB PDB API Configuration  
+rcsb:
+  api_base_url: "https://files.rcsb.org/download/"
+  
+# Docking Configuration
+docking:
+  epitope_distance_cutoff: 5.0  # Angstroms
+  min_epitope_coverage: 0.0    # Temporarily set to 0 for testing
+  haddock3_timeout: 7200  # 120 minutes (2 hours) - increased from 60 min due to timeout issues
+  parallel_workers: 1  # Run HADDOCK3 sequentially to use all cores per job (faster than parallel with ncores=1)
+
+# Scoring & Triage
+scoring:
+  max_output_candidates: 24
+  clustering_similarity_threshold: 0.8  # CDR3 sequence similarity for clustering
+
+# Paths
+paths:
+  antigen_dir: "working/antigen"
+  folds_dir: "working/folds"
+  dock_dir: "working/dock"
+  output_dir: "working/output"
+  
+# Data files (not directories)
+data_files:
+  templates_file: "data/vhh_templates.fasta"
+  epitope_file: "data/her2_epitope.json"
+  antiher2_cdr3_db: "data/antiher2_cdr3_database.json"

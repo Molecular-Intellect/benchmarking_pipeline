@@ -1,0 +1,67 @@
+# Benchmark Dataset Configuration
+# Based on MI platform's current target database
+
+complexes:
+  # HER2 - trastuzumab complex
+  - pdb_id: "1N8Z"
+    antigen_chain: "A"
+    antibody_chain: "B"
+    epitope_residues: [557, 558, 559, 560, 561, 570, 571, 572, 573, 593, 594, 595, 596, 597, 598, 599, 600, 601, 602, 603]
+    split: "train"
+    uniprot_id: "P04626"
+    description: "HER2 extracellular domain with trastuzumab"
+    
+  # CD19 - anti-CD19 complex
+  - pdb_id: "7URX"
+    antigen_chain: "A"
+    antibody_chain: "B"
+    epitope_residues: [60, 61, 62, 80, 81, 82, 100, 101, 102, 120, 121, 122]
+    split: "test"
+    uniprot_id: "P15391"
+    description: "CD19 with anti-CD19 antibody"
+    
+  # PD-1 - pembrolizumab complex
+  - pdb_id: "4ZQK"
+    antigen_chain: "A"
+    antibody_chain: "B"
+    epitope_residues: [61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80]
+    split: "test"
+    uniprot_id: "Q15116"
+    description: "PD-1 with pembrolizumab"
+    
+  # PD-L1 - atezolizumab complex
+  - pdb_id: "4Z18"
+    antigen_chain: "A"
+    antibody_chain: "B"
+    epitope_residues: [50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]
+    split: "test"
+    uniprot_id: "Q9NZQ7"
+    description: "PD-L1 with atezolizumab"
+    
+  # EGFR - cetuximab complex
+  - pdb_id: "1IVO"
+    antigen_chain: "A"
+    antibody_chain: "B"
+    epitope_residues: [408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423]
+    split: "train"
+    uniprot_id: "P00533"
+    description: "EGFR with cetuximab"
+
+# Dataset splits
+splits:
+  train: ["1N8Z", "1IVO"]
+  test: ["7URX", "4ZQK", "4Z18"]
+  val: []
+
+# Data sources
+sources:
+  pdb_base_url: "https://files.rcsb.org/download/"
+  sifts_base_url: "https://ftp.ebi.ac.uk/pub/databases/msd/sifts/xml/"
+  uniprot_base_url: "https://www.uniprot.org/uniprot/"
+
+# Quality filters
+filters:
+  min_interface_area: 600.0  # Å²
+  max_irmsd_threshold: 5.0   # Å
+  min_epitope_residues: 5
+  max_epitope_residues: 25

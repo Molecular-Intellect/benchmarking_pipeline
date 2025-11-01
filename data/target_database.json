@@ -1,0 +1,80 @@
+{
+  "targets": {
+    "HER2": {
+      "uniprot_id": "P04626",
+      "pdb_ids": ["1N8Z", "3WSQ", "6OGE"],
+      "default_pdb": "1N8Z",
+      "chain": "C",
+      "description": "Human Epidermal Growth Factor Receptor 2",
+      "epitopes": {
+        "_comment": "Epitopes should be retrieved from IEDB API dynamically",
+        "_note": "UniProt residues 557-603 map to PDB 1N8Z residues ~170-214 via SIFTS",
+        "placeholder": {
+          "chain": "A",
+          "residues": [],
+          "description": "IEDB integration required for epitope data"
+        }
+      }
+    },
+    "PD-1": {
+      "uniprot_id": "Q15116",
+      "pdb_ids": ["4ZQK", "5WT9"],
+      "default_pdb": "4ZQK",
+      "chain": "A",
+      "description": "Programmed Cell Death Protein 1",
+      "epitopes": {
+        "_comment": "IEDB integration required for epitope data",
+        "placeholder": {
+          "chain": "A",
+          "residues": [],
+          "description": "IEDB integration required"
+        }
+      }
+    },
+    "PD-L1": {
+      "uniprot_id": "Q9NZQ7",
+      "pdb_ids": ["4Z18", "5IUS"],
+      "default_pdb": "4Z18",
+      "chain": "A",
+      "description": "Programmed Death-Ligand 1",
+      "epitopes": {
+        "_comment": "IEDB integration required for epitope data",
+        "placeholder": {
+          "chain": "A",
+          "residues": [],
+          "description": "IEDB integration required"
+        }
+      }
+    },
+    "CD19": {
+      "uniprot_id": "P15391",
+      "pdb_ids": ["7URX", "7URV"],
+      "default_pdb": "7URX",
+      "chain": "A",
+      "description": "B-lymphocyte antigen CD19",
+      "epitopes": {
+        "_comment": "IEDB integration required for epitope data",
+        "placeholder": {
+          "chain": "A",
+          "residues": [],
+          "description": "IEDB integration required"
+        }
+      }
+    },
+    "EGFR": {
+      "uniprot_id": "P00533",
+      "pdb_ids": ["1IVO", "3POZ"],
+      "default_pdb": "1IVO",
+      "chain": "A",
+      "description": "Epidermal Growth Factor Receptor",
+      "epitopes": {
+        "_comment": "IEDB integration required for epitope data",
+        "placeholder": {
+          "chain": "A",
+          "residues": [],
+          "description": "IEDB integration required"
+        }
+      }
+    }
+  }
+}

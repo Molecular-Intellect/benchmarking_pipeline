@@ -1,0 +1,25 @@
+# Core dependencies
+openai>=1.0.0
+biopython>=1.79
+requests>=2.28.0
+pandas>=1.5.0
+numpy>=1.23.0
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# UI/Progress
+rich>=13.0.0
+tqdm>=4.65.0
+
+# Analysis & Scoring
+scikit-learn>=1.3.0
+
+# Visualization (optional)
+matplotlib>=3.6.0
+seaborn>=0.12.0
+
+# External dependencies (install separately):
+# - ANARCI: conda install -c bioconda anarci hmmer
+# - HADDOCK3: https://www.bonvinlab.org/haddock3/install.html
+# - IgLM: pip install git+https://github.com/Graylab/IgLM.git
+# - IEDB database: See README.md step 3

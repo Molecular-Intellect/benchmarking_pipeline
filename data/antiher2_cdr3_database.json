@@ -1,0 +1,88 @@
+{
+  "known_antiher2_cdr3s": [
+    {
+      "name": "2A91_inspired",
+      "cdr3": "WGGDGFYAMDY",
+      "length": 11,
+      "description": "Based on anti-HER2 Fab structure",
+      "epitope_region": "domain_IV"
+    },
+    {
+      "name": "humanized_4D5",
+      "cdr3": "WGGDGFYAMDV",
+      "length": 11,
+      "description": "Humanized variant with improved stability",
+      "epitope_region": "domain_IV"
+    },
+    {
+      "name": "affinity_matured_1",
+      "cdr3": "AAREGDSSGYYYAMDY",
+      "length": 16,
+      "description": "Affinity matured with aromatic residues",
+      "epitope_region": "domain_IV"
+    },
+    {
+      "name": "high_specificity",
+      "cdr3": "ARRGGDWFDP",
+      "length": 10,
+      "description": "High specificity variant",
+      "epitope_region": "domain_IV"
+    },
+    {
+      "name": "llama_derived",
+      "cdr3": "DRRGSYYYYGMDV",
+      "length": 13,
+      "description": "From llama immunization studies",
+      "epitope_region": "extracellular"
+    },
+    {
+      "name": "synthetic_lib1",
+      "cdr3": "AARRGYWGQGTLDY",
+      "length": 14,
+      "description": "From synthetic library screening",
+      "epitope_region": "domain_IV"
+    },
+    {
+      "name": "phage_display",
+      "cdr3": "DRQGRYYDSSGYYY",
+      "length": 14,
+      "description": "Selected via phage display",
+      "epitope_region": "domain_IV"
+    },
+    {
+      "name": "computational_design",
+      "cdr3": "AARWGDSSGYYYDY",
+      "length": 14,
+      "description": "Computationally optimized",
+      "epitope_region": "domain_IV"
+    }
+  ],
+  "epitope_properties": {
+    "domain_IV": {
+      "hydrophobic_residues": ["F", "W", "Y", "L", "V"],
+      "charged_residues": ["D", "E", "K", "R"],
+      "polar_residues": ["S", "T", "N", "Q"],
+      "key_interactions": {
+        "F557": "aromatic_stacking",
+        "D560": "salt_bridge",
+        "Q602": "hydrogen_bond"
+      }
+    }
+  },
+  "design_rules": {
+    "aromatic_enrichment": {
+      "positions": [3, 7, 10],
+      "residues": ["W", "Y", "F"],
+      "reason": "PI-PI stacking with HER2 aromatics"
+    },
+    "charged_pairs": {
+      "positive": ["R", "K", "H"],
+      "negative": ["D", "E"],
+      "reason": "Complementary electrostatics"
+    },
+    "flexibility": {
+      "glycine_positions": [4, 8],
+      "reason": "Conformational adaptability"
+    }
+  }
+}

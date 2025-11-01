@@ -1,0 +1,35 @@
+# Virtual environment
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment variables
+.env
+
+# Working directories (contains runtime data)
+working/
+*.log
+
+# IEDB database (large file, download separately)
+data/epitopes/iedb/*.csv
+data/epitopes/iedb/*.zip
+
+# Temporary files
+*.tmp
+*.temp
+test_output.log
+diagnostic_report_*.txt
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+CLAUDE.md

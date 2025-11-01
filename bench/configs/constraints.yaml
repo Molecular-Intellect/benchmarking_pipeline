@@ -1,0 +1,57 @@
+# Epitope Constraint Configurations
+# Testing different levels of epitope constraint guidance
+
+constraints:
+  # No constraints (baseline)
+  - name: "no_constraints"
+    n_res: 0
+    cutoffA: 0.0
+    description: "No epitope constraints - baseline docking"
+    
+  # Single epitope residue constraint
+  - name: "single_residue"
+    n_res: 1
+    cutoffA: 8.0
+    description: "Single epitope residue constraint (8Å)"
+    
+  # Moderate epitope constraint
+  - name: "moderate_epitope"
+    n_res: 4
+    cutoffA: 8.0
+    description: "4 epitope residues within 8Å"
+    
+  # Strong epitope constraint
+  - name: "strong_epitope"
+    n_res: 4
+    cutoffA: 15.0
+    description: "4 epitope residues within 15Å"
+    
+  # All epitope residues constraint
+  - name: "all_epitope"
+    n_res: -1  # -1 means all epitope residues
+    cutoffA: 8.0
+    description: "All epitope residues within 8Å"
+
+# Constraint application methods
+methods:
+  haddock3:
+    restraint_type: "ambiguous"
+    distance_cutoff: 5.0
+    energy_cutoff: 0.0
+    
+  lightdock:
+    restraint_type: "distance"
+    distance_cutoff: 8.0
+    weight: 1.0
+    
+  zdock:
+    restraint_type: "filter"
+    distance_cutoff: 10.0
+    post_filter: true
+
+# Evaluation criteria
+evaluation:
+  epitope_adherence_threshold: 0.5  # 50% of contacts within epitope
+  distance_cutoff: 5.0  # Å for contact definition
+  min_contacts: 3  # Minimum contacts for valid binding
+  max_contacts: 50  # Maximum contacts (avoid over-constraint)
